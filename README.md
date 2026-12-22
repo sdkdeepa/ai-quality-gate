@@ -78,6 +78,16 @@ release:
   and added tests are each listed separately.
 - **Readable results.** `report.json` with every detail, and a `summary.md` that the GitHub
   Action also shows on the run's summary page.
+
+The summary for this repository's own tests, which pass the gate:
+ 
+![aqg summary with a PASS decision for this repository's own tests](docs/images/aqg-summary-pass.png)
+ 
+And for the sample pytest, Vitest and Playwright results in the test fixtures, which include
+failures, errors, skips and a flaky test:
+ 
+![aqg summary with a BLOCK decision listing failed, errored, skipped and flaky tests](docs/images/aqg-summary-block.png)
+ 
 ### Supported test frameworks
  
 Any runner that writes JUnit XML works; these three are tested against their real output.
@@ -369,6 +379,20 @@ curl -X POST http://localhost:8000/api/v1/gate/decisions \
 A decision can be exported as JSON or HTML through `/api/v1/reports/{decision_id}/json` and `/html`.
  
 ![Sample HTML report](docs/images/sample-html-report.png)
+ 
+### Dashboard
+ 
+The React dashboard shows the same runs. **Overview** lists recent runs and the active policy:
+ 
+![Dashboard overview with recent evaluation runs](docs/images/dashboard-overview.png)
+ 
+**Run detail** shows the gate decision, its reasons and every case result:
+ 
+![Run detail page with a BLOCK decision and case results](docs/images/dashboard-run-detail.png)
+ 
+**Datasets** lists the golden datasets and their cases, with critical cases highlighted:
+ 
+![Datasets page with golden dataset cases](docs/images/dashboard-datasets.png)
  
 ## Testing and CI
  
