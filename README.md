@@ -41,15 +41,6 @@ that the whole team can read, review and trust.
 - **One approach for conventional and AI features.** Check a web app through its test suite,
   and check LLM and RAG quality through the evaluation server and its OpenAI and Gemini
   providers.
-## Coming next: StepLab
- 
-[StepLab](https://steplab.dev) ([source](https://github.com/sdkdeepa/steplab)), an
-open-source, Codelab-style tutorial app and editor extension, will be the first project to
-run on AI Quality Gate. Its Playwright tests for the three key flows (create a lab and
-download the HTML, upload Markdown and reopen it, convert a CLaaT codelab) and its Vitest
-unit tests will be checked on every pull request, against an approved baseline, as a
-required check. The gate works behind the scenes in StepLab's CI: the app, the extension
-and what StepLab's users see stay exactly as they are, with no AI added.
  
 ## How it works
  
