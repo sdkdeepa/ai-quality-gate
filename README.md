@@ -42,6 +42,46 @@ that the whole team can read, review and trust.
   and check LLM and RAG quality through the evaluation server and its OpenAI and Gemini
   providers.
  
+## Measured results
+ 
+"All tests passed" can hide problems. To measure what the gate adds, a benchmark takes a small
+pytest suite, breaks it in 12 ways that pytest still reports as green, and runs both tools:
+ 
+| Measure | pytest alone | With the gate |
+|---|---|---|
+| Hidden problems flagged | 0 of 12 | **11 of 12** (5 stop the release, 6 warn) |
+| False alarms on clean changes | 0 of 3 | **0 of 3** |
+| Time to check 1,000 test results | – | **about 0.2 seconds** |
+| Time to check 10,000 test results | – | **about 0.3 seconds** |
+ 
+![Benchmark output: pytest and aqg results for each scenario](docs/images/benchmark-results.png)
+ 
+One of those scenarios up close: a required test is deleted. pytest is green, and the gate blocks
+the release and names the missing test:
+ 
+![pytest passes after a required test is deleted, and aqg blocks the release](docs/images/benchmark-demo.png)
+ 
+**How to read these numbers.** The scenarios were chosen by hand, so they show which kinds of
+problem the gate detects, not how often it would find one in a real project. The gate missed one:
+a test whose assertion was weakened still passes, and code review has to catch that. Times are for
+`aqg check` alone, on one machine, without CI setup.
+ 
+Run it yourself from `backend/`:
+ 
+```bash
+uv run --with pytest-rerunfailures python ../scripts/benchmark_gate.py
+```
+ 
+### Estimating the value for a team
+ 
+Savings haven't been measured in a company yet. To estimate them, use your own numbers:
+ 
+> Yearly savings = (releases per year × minutes saved per release ÷ 60 × hourly cost)
+> + (bad releases prevented × cost of each)
+ 
+For illustration only: 200 releases a year × 15 minutes saved is 50 hours, or $3,750 at $75 an
+hour, before counting any prevented bad releases.
+ 
 ## How it works
  
 Every check ends in a **release decision**: **PASS** (ready to ship), **WARN** (ship, but
@@ -235,7 +275,7 @@ ai-quality-gate/
 ├── docker-compose.yml
 ├── .github/workflows/       # deterministic PR CI + manual live evaluation
 ├── docs/                    # CI/CD and Phoenix debugging guides
-├── scripts/smoke_test.sh
+├── scripts/                 # smoke tests and the gate benchmark
 ├── frontend/                # React + TypeScript dashboard
 └── backend/
     ├── aqg/                 # the quality-gate core and aqg CLI (no server needed)
