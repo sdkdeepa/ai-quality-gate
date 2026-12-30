@@ -12,6 +12,9 @@ It also covers AI features. A built-in evaluation server tests the answers of LL
 applications built on **OpenAI** and **Gemini** models against curated test datasets, using
 RAGAS, DeepEval and OpenAI graders.
  
+> **What's ready to use:** the test-suite gate, `aqg`, is released as v1.0.0. The LLM and RAG
+> evaluation server is an engineering reference project and isn't meant for production use.
+ 
 ## Why it matters for companies
  
 Most teams decide a release is ready because "all tests passed". That hides a lot: a test
@@ -71,6 +74,27 @@ Run it yourself from `backend/`:
 ```bash
 uv run --with pytest-rerunfailures python ../scripts/benchmark_gate.py
 ```
+ 
+### Trial on a real project
+ 
+The gate was also run on 50 consecutive changes to [Click](https://github.com/pallets/click), a
+widely used Python library. pytest passed on all 50:
+ 
+| Result | Changes |
+|---|---|
+| Gate reported removed tests | **12 of 50** |
+| – test functions were gone | 6 |
+| – tests had only moved, or their parameters had changed | 6 |
+| Gate repeated a warning about the usual skipped tests | 50 of 50 |
+ 
+In one change, Click removed a feature and its two tests. pytest stayed green, and the gate listed
+the removed tests by name:
+ 
+![pytest passes on a real Click change, and the gate lists the removed tests by name](docs/images/click-trial.png)
+ 
+That removal was planned: the gate found no bugs in these 50 changes. The trial also showed two
+things to improve: warn only about newly skipped tests, and recognize tests that moved. See
+[the full trial](docs/click-trial.md) for every flagged change and how to repeat it.
  
 ### Estimating the value for a team
  
@@ -463,6 +487,7 @@ See [SECURITY.md](SECURITY.md) for the security boundary and [DECISIONS.md](DECI
 - [SECURITY.md](SECURITY.md) — implemented controls and known limitations
 - [docs/ci-cd.md](docs/ci-cd.md) — deterministic and live CI workflows
 - [docs/debugging-failed-runs.md](docs/debugging-failed-runs.md) — trace-based debugging
+- [docs/click-trial.md](docs/click-trial.md) — the gate on 50 real changes to Click
 - [PROJECT_STATE.md](PROJECT_STATE.md) — concise current-state handoff
 - [DECISIONS.md](DECISIONS.md) — architectural decision record
 - [CHANGELOG.md](CHANGELOG.md) — releases and notable changes
